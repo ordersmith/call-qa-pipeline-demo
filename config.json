@@ -1,0 +1,107 @@
+{
+  "_readme": "Настройки конвейера аудита звонков. Правь через меню настроек или руками. Ключи с '_' в начале — комментарии, они игнорируются. Пути — от корня репозитория.",
+  "paths": {
+    "dictionary_path": "datagen/assets/dictionary_branches.xlsx",
+    "dictionary_sheet": "branches",
+    "bi_dir": "output/bi",
+    "tasks_dir": "output/tasks",
+    "tasks_archive_dir": "output/tasks_archive",
+    "completed_audits_path": "datagen/assets/completed_audits.xlsx",
+    "backup_dir": "output/backup",
+    "reports_dir": "output/reports",
+    "dictionary_work_dir": "output/dictionary"
+  },
+  "warehouse": {
+    "_note": "Склад звонков — SQLite, открывается только на чтение.",
+    "kind": "sqlite",
+    "db_path": "datagen/warehouse.db",
+    "table": "calls",
+    "orders_table": "orders",
+    "completed_status": "Завершен",
+    "excluded_branch_type": null
+  },
+  "sheets": {
+    "workbook": "sheets/qa_board.xlsx",
+    "last_sheet": "Задание от 07.10.2026",
+    "current_sheet": "Задание от 09.12.2026",
+    "_note_sheets": "Имена листов по циклу выпуска, меняются при создании нового листа.",
+    "anchor_header": "Логин аудитора",
+    "data_start_row": 2,
+    "column_map": {
+      "_note": "какой столбец таблицы соответствует какому служебному полю",
+      "employee": "Логин аудитора",
+      "call_id": "ID звонка",
+      "Тип нарушения": "Категория нарушения"
+    },
+    "sheet_pattern": "^Задание от \\d{2}\\.\\d{2}\\.\\d{4}$"
+  },
+  "task_generation": {
+    "roster": [
+      "PetrovaIM",
+      "SidorovPK",
+      "KuznetsovaAV",
+      "OrlovDN",
+      "BelyaevaES"
+    ],
+    "rows_per_group": 20,
+    "excluded_profile_substr": "стажёр",
+    "absences": [
+      {
+        "login": "OrlovDN",
+        "from": "2026-12-07",
+        "to": "2026-12-18",
+        "reason": "отпуск"
+      },
+      {
+        "login": "SidorovPK",
+        "from": "2026-11-20",
+        "to": "2026-11-24",
+        "reason": "больничный"
+      }
+    ]
+  },
+  "date_logic": {
+    "month_override": null,
+    "run_date": "2026-12-01"
+  },
+  "housekeeping": {
+    "_note": "Свежие датасеты остаются CSV; старше — в parquet. Задания старше N месяцев -> в zip-архив; в архиве храним M месяцев, старше — удаляем.",
+    "dataset_keep_months": 2,
+    "task_archive_after_months": 2,
+    "task_archive_retention_months": 6
+  },
+  "reports": {
+    "dyn_month": "2026-11",
+    "backup_keep": 30,
+    "excluded_triggers": [
+      "автоинформатор",
+      "голосовое меню"
+    ],
+    "_note_triggers": "Служебные фразы: срабатывания по ним не считаются нарушениями.",
+    "auditors": {
+      "PetrovaIM": "Петрова И. М.",
+      "SidorovPK": "Сидоров П. К.",
+      "KuznetsovaAV": "Кузнецова А. В.",
+      "OrlovDN": "Орлов Д. Н.",
+      "BelyaevaES": "Беляева Е. С."
+    }
+  },
+  "datagen": {
+    "seed": 2026,
+    "calls_per_month": 9000
+  },
+  "demo": {
+    "_note": "Параметры сценария run_demo.py; оверрайды в config.json не записываются.",
+    "first_run": "2026-12-01",
+    "second_run": {
+      "today": "2026-12-07",
+      "month_override": "2026-11",
+      "last_sheet": "Задание от 09.12.2026",
+      "current_sheet": "Задание от 07.12.2026"
+    },
+    "reports_today": {
+      "week1": "2026-12-07",
+      "week2": "2026-12-14"
+    }
+  }
+}
